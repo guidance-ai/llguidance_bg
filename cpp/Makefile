@@ -1,4 +1,6 @@
+TARGET_DIR = $(or $(CARGO_TARGET_DIR),../target)
+
 all:
-	cd .. && cargo build --release
-	$(CXX) -g -std=c++20 test.cpp -I../target/release/ -L../target/release/ -lllguidance_bg -o test
+	cargo build --release --locked
+	$(CXX) -g -std=c++20 test.cpp -I. -L"$(TARGET_DIR)/release" -lllguidance_bg -o test
 	./test
