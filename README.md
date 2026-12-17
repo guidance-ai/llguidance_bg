@@ -1,7 +1,9 @@
 # Background LLGuidance
 
-This wraps the crate [llguidance](https://github.com/microsoft/llguidance/tree/main/parser)
-and adds ability to compute masks in background thread, as well as exposes additional C APIs.
+This crate wraps [llguidance](https://github.com/guidance-ai/llguidance) to
+compute token masks on background threads. It provides a Rust API, a C API
+(`bllg_*`), and a C++ wrapper. The static library also includes llguidance's own
+C API (`llg_*`).
 
 ## Cancelling mask computation
 
@@ -42,4 +44,5 @@ that updates it:
 
 - After changing the exported `bllg_*` functions or types, regenerate
   `cpp/llguidance_bg.h` with cbindgen 0.28.
-- After updating the llguidance dependency, copy its `llguidance.h` into `cpp/`.
+- After updating the llguidance dependency, copy the new `llguidance.h` into
+  `cpp/`. The build error shows its location.
