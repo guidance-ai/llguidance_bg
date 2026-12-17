@@ -362,8 +362,8 @@ checksum = "d26c52dbd32dccf2d10cac7725f8eae5296885fb5703b261f7d0a0739ec807ab"
 
 [[package]]
 name = "llguidance"
-version = "1.10.1"
-source = "git+https://github.com/guidance-ai/llguidance?rev=e981107428448f5be6883dbf53da168cb72aa0e9#e981107428448f5be6883dbf53da168cb72aa0e9"
+version = "1.11.0"
+source = "git+https://github.com/guidance-ai/llguidance?tag=v1.11.0#0702e686dc4648b532bd8529668efbc55c82db15"
 dependencies = [
  "anyhow",
  "derivre",
@@ -391,7 +391,7 @@ dependencies = [
 [[package]]
 name = "llguidance_c_impl"
 version = "0.1.0"
-source = "git+https://github.com/guidance-ai/llguidance?rev=e981107428448f5be6883dbf53da168cb72aa0e9#e981107428448f5be6883dbf53da168cb72aa0e9"
+source = "git+https://github.com/guidance-ai/llguidance?tag=v1.11.0#0702e686dc4648b532bd8529668efbc55c82db15"
 dependencies = [
  "llguidance",
 ]
@@ -699,8 +699,8 @@ dependencies = [
 
 [[package]]
 name = "toktrie"
-version = "1.10.1"
-source = "git+https://github.com/guidance-ai/llguidance?rev=e981107428448f5be6883dbf53da168cb72aa0e9#e981107428448f5be6883dbf53da168cb72aa0e9"
+version = "1.11.0"
+source = "git+https://github.com/guidance-ai/llguidance?tag=v1.11.0#0702e686dc4648b532bd8529668efbc55c82db15"
 dependencies = [
  "anyhow",
  "bytemuck",
