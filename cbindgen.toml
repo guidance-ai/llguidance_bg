@@ -1,0 +1,7 @@
+language = "C"
+cpp_compat = true
+usize_is_size_t = true
+include_guard = "LLGUIDANCE_BG_H"
+
+[export.rename]
+"ParserLimits" = "LlgParserLimits"

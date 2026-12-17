@@ -1,0 +1,3 @@
+# build.rs compares these byte-for-byte with LF-terminated generated headers.
+cpp/llguidance.h text eol=lf
+cpp/llguidance_bg.h text eol=lf
