@@ -21,7 +21,11 @@ fn main() {
     check_up_to_date(
         &crate_dir.join("cpp/llguidance.h"),
         &upstream_header,
-        &format!("cp {} cpp/llguidance.h", upstream_header.display()),
+        &format!(
+            "cd {} && cp {} cpp/llguidance.h",
+            shell_quote(&crate_dir),
+            shell_quote(&upstream_header)
+        ),
     );
 
     let config = cbindgen::Config::from_file(&cbindgen_config)
@@ -36,7 +40,10 @@ fn main() {
     check_up_to_date(
         &crate_dir.join("cpp/llguidance_bg.h"),
         &generated_header,
-        "cbindgen --config cbindgen.toml --output cpp/llguidance_bg.h .",
+        &format!(
+            "cd {} && cbindgen --config cbindgen.toml --output cpp/llguidance_bg.h .",
+            shell_quote(&crate_dir)
+        ),
     );
 }
 
@@ -49,4 +56,10 @@ fn check_up_to_date(checked_in: &Path, expected: &Path, update_command: &str) {
         "{} is out of date; run `{update_command}`",
         checked_in.display()
     );
+}
+
+/// Quotes a path for POSIX shells so the printed update commands work from any
+/// directory and with paths that contain spaces or other special characters.
+fn shell_quote(path: &Path) -> String {
+    format!("'{}'", path.display().to_string().replace('\'', r"'\''"))
 }
