@@ -5,6 +5,17 @@ compute token masks on background threads. It provides a Rust API, a C API
 (`bllg_*`), and a C++ wrapper. The static library also includes llguidance's own
 C API (`llg_*`).
 
+## Using from C++
+
+Build the static library with `cargo build --release`, then link
+`target/release/libllguidance_bg.a`, add `cpp/` to your include path, and
+include `llguidance_bg_cpp.h`, the C++ wrapper around the C API. `cpp/` also
+contains the C headers it uses: `llguidance_bg.h` for this crate's functions and
+`llguidance.h` for llguidance's.
+
+`make -C cpp` builds the library, then compiles and runs the C++ test in
+`cpp/test.cpp`. It requires a C++20 compiler.
+
 ## Cancelling mask computation
 
 Cancellation directly exposes the cooperative cancellation mechanism provided by `llguidance`.
@@ -25,17 +36,6 @@ that must be distinguished from a constraint with no forced tokens.
 
 Cloning follows `llguidance` semantics: the clone receives an independent snapshot of the current
 cancellation state. Clone before cancellation to create an unaffected constraint.
-
-## Using from C++
-
-Build the static library with `cargo build --release`, then link
-`target/release/libllguidance_bg.a`, add `cpp/` to your include path, and
-include `llguidance_bg_cpp.h`, the C++ wrapper around the C API. `cpp/` also
-contains the C headers it uses: `llguidance_bg.h` for this crate's functions and
-`llguidance.h` for llguidance's.
-
-`make -C cpp` builds the library, then compiles and runs the C++ test in
-`cpp/test.cpp`. It requires a C++20 compiler.
 
 ## Updating the C headers
 
