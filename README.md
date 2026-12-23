@@ -1,7 +1,20 @@
 # Background LLGuidance
 
-This wraps the crate [llguidance](https://github.com/microsoft/llguidance/tree/main/parser)
-and adds ability to compute masks in background thread, as well as exposes additional C APIs.
+This crate wraps [llguidance](https://github.com/guidance-ai/llguidance) to
+compute token masks on background threads. It provides a Rust API, a C API
+(`bllg_*`), and a C++ wrapper. The static library also includes llguidance's own
+C API (`llg_*`).
+
+## Using from C++
+
+Build the static library with `cargo build --release`, then link
+`target/release/libllguidance_bg.a`, add `cpp/` to your include path, and
+include `llguidance_bg_cpp.h`, the C++ wrapper around the C API. `cpp/` also
+contains the C headers it uses: `llguidance_bg.h` for this crate's functions and
+`llguidance.h` for llguidance's.
+
+`make -C cpp` builds the library, then compiles and runs the C++ test in
+`cpp/test.cpp`. It requires a C++20 compiler.
 
 ## Cancelling mask computation
 
@@ -24,7 +37,12 @@ that must be distinguished from a constraint with no forced tokens.
 Cloning follows `llguidance` semantics: the clone receives an independent snapshot of the current
 cancellation state. Clone before cancellation to create an unaffected constraint.
 
-The build process for this crate creates the following files in `target/release`:
-- `libllguidance_bg.a` - the static library to be linked into C++
-- `llguidance.h` and `llguidance_bg.h` - the C header files to be included in C++ code
-- `llguidance_bg_cpp.h` - a C++ single-header wrapper around the C APIs
+## Updating the C headers
+
+`cargo build` fails if a header in `cpp/` is out of date, and prints the command
+that updates it:
+
+- After changing the exported `bllg_*` functions or types, regenerate
+  `cpp/llguidance_bg.h` with cbindgen 0.28.
+- After updating the llguidance dependency, copy the new `llguidance.h` into
+  `cpp/`. The build error shows its location.

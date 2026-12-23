@@ -5,7 +5,17 @@ edition = "2021"
 
 [dependencies]
 anyhow = "1.0.96"
-llguidance = { git = "https://github.com/guidance-ai/llguidance", rev = "f0971424ec072d3e4d4196bcc7f31a2f60527df9", default-features = false, features = ["lark", "referencing", "ahash"] }
+# The llguidance and llguidance_c_impl revs MUST match (currently v1.11.0).
+# C++ passes objects between the llg_* and bllg_* APIs, so both must use the
+# same llguidance; src/lib.rs fails to compile if the revs differ.
+llguidance = { git = "https://github.com/guidance-ai/llguidance", rev = "0702e686dc4648b532bd8529668efbc55c82db15", default-features = false, features = [
+    "lark",
+    "referencing",
+    "ahash",
+] }
+# Exports the llg_* C functions and provides DEP_LLGUIDANCE_INCLUDE.
+# Its rev must match the llguidance rev above.
+llguidance_c_impl = { git = "https://github.com/guidance-ai/llguidance", rev = "0702e686dc4648b532bd8529668efbc55c82db15", default-features = false }
 rayon = "1.10.0"
 serde = { version = "1.0.218", features = ["derive"] }
 serde_json = "1.0.139"
